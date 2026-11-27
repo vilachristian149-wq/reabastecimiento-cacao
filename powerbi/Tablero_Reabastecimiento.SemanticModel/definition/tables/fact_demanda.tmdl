@@ -1,0 +1,46 @@
+table fact_demanda
+	lineageTag: 919a3f13-f619-4e95-89ea-dce4a66f10fa
+
+	column semana
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: b8b5e5a1-d2e7-43d2-8a9e-62b8199bd257
+		summarizeBy: none
+		sourceColumn: semana
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sku
+		dataType: string
+		isHidden
+		lineageTag: b36ec9e2-3fa6-4ad5-a2a1-028dae70cc58
+		summarizeBy: none
+		sourceColumn: sku
+
+	column demanda_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 9bb078f6-c5c6-4b61-bd44-26fafca8d116
+		summarizeBy: none
+		sourceColumn: demanda_kg
+
+	column ventas_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: e7089d9f-79dc-4e5a-9740-87c0a7ff15fd
+		summarizeBy: none
+		sourceColumn: ventas_usd
+
+	partition fact_demanda = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\fact_demanda.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"semana", type date}, {"sku", type text}, {"demanda_kg", type number}, {"ventas_usd", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

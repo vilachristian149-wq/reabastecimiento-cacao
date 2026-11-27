@@ -1,0 +1,24 @@
+relationship dda23fdc-878d-4b57-8f9b-d9fb3e352bc4
+	fromColumn: fact_demanda.sku
+	toColumn: dim_producto.sku
+
+relationship 4a631101-c14f-49cf-bfab-82baf8ec3098
+	fromColumn: fact_demanda.semana
+	toColumn: dim_semana.semana
+
+relationship 804ede87-4bce-43ee-9337-3d55c3d17745
+	fromColumn: fact_pronostico.sku
+	toColumn: dim_producto.sku
+
+relationship 9384b0b6-5859-4d5f-adf0-6a432d7c7643
+	fromColumn: fact_pronostico.semana
+	toColumn: dim_semana.semana
+
+relationship c59a83d0-9ca9-48e9-a8c3-f7cf77326270
+	fromColumn: fact_simulacion.sku
+	toColumn: dim_producto.sku
+
+relationship 9575e68f-33ac-4967-ba94-66ebdc12d032
+	fromColumn: fact_simulacion.semana
+	toColumn: dim_semana.semana
+

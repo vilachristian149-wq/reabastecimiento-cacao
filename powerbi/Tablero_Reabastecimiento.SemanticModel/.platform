@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Tablero_Reabastecimiento"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3baf7c1e-0670-4295-a3b9-daeeda47ebdf"
+  }
+}

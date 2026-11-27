@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "50036488bb2e4c998c66",
+  "position": {
+    "x": 16,
+    "y": 418,
+    "z": 1010,
+    "height": 272,
+    "width": 618,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sensibilidad"
+                    }
+                  },
+                  "Property": "cobertura"
+                }
+              },
+              "queryRef": "sensibilidad.cobertura",
+              "nativeQueryRef": "cobertura",
+              "displayName": "Cobertura"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "sensibilidad"
+                    }
+                  },
+                  "Property": "politica"
+                }
+              },
+              "queryRef": "sensibilidad.politica",
+              "nativeQueryRef": "politica",
+              "displayName": "Política"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Fill rate escenario"
+                }
+              },
+              "queryRef": "_Medidas.Fill rate escenario",
+              "nativeQueryRef": "Fill rate escenario",
+              "displayName": "Fill rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Días de inventario escenario"
+                }
+              },
+              "queryRef": "_Medidas.Días de inventario escenario",
+              "nativeQueryRef": "Días de inventario escenario",
+              "displayName": "Días de inventario"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Costo total escenario USD"
+                }
+              },
+              "queryRef": "_Medidas.Costo total escenario USD",
+              "nativeQueryRef": "Costo total escenario USD",
+              "displayName": "Costo total"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detalle de escenarios'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

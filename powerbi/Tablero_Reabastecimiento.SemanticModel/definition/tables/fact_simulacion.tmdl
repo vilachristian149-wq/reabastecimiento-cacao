@@ -1,0 +1,107 @@
+table fact_simulacion
+	lineageTag: 7e854172-f6c4-43d0-bc06-3b08b5733f94
+
+	column sku
+		dataType: string
+		isHidden
+		lineageTag: fcc87c08-a397-4f54-9803-21314d5d45b8
+		summarizeBy: none
+		sourceColumn: sku
+
+	column demanda_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 470fff7e-72ee-44ca-b130-cf7035578fa7
+		summarizeBy: none
+		sourceColumn: demanda_kg
+
+	column atendido_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 5e560475-e5c1-44c4-9390-c3d20bfdd6db
+		summarizeBy: none
+		sourceColumn: atendido_kg
+
+	column perdido_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 8c74fae1-67fe-4ee9-aa6e-058fd16f8f7c
+		summarizeBy: none
+		sourceColumn: perdido_kg
+
+	column inventario_final_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: e413f8e4-498a-472b-a053-3945ea402b31
+		summarizeBy: none
+		sourceColumn: inventario_final_kg
+
+	column pedido_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: ae40e715-b463-481b-9bca-16a30c80670e
+		summarizeBy: none
+		sourceColumn: pedido_kg
+
+	column pedido_realizado
+		dataType: int64
+		lineageTag: f7df9384-3bb5-4c30-a6fd-25f8eb6fd912
+		summarizeBy: none
+		sourceColumn: pedido_realizado
+
+	column costo_mantener_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: de1ba10e-59dc-44dd-8f87-f95de55c8afc
+		summarizeBy: none
+		sourceColumn: costo_mantener_usd
+
+	column costo_pedir_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: 20d29cd8-0ee5-4279-9317-b54199c93a3e
+		summarizeBy: none
+		sourceColumn: costo_pedir_usd
+
+	column costo_quiebre_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: c11a7ce0-023e-42dc-909b-b84e96c63244
+		summarizeBy: none
+		sourceColumn: costo_quiebre_usd
+
+	column politica
+		dataType: string
+		lineageTag: 169a63e9-88c9-4512-b887-35a30c9081c6
+		summarizeBy: none
+		sourceColumn: politica
+
+	column semana
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: c4a0a0de-efcd-4652-9691-e3a9596b5a2c
+		summarizeBy: none
+		sourceColumn: semana
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column punto_reorden_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 70044e36-28d1-4dfc-bac8-0fc9b58cc2c4
+		summarizeBy: none
+		sourceColumn: punto_reorden_kg
+
+	partition fact_simulacion = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\fact_simulacion.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"sku", type text}, {"demanda_kg", type number}, {"atendido_kg", type number}, {"perdido_kg", type number}, {"inventario_final_kg", type number}, {"pedido_kg", type number}, {"pedido_realizado", Int64.Type}, {"costo_mantener_usd", type number}, {"costo_pedir_usd", type number}, {"costo_quiebre_usd", type number}, {"politica", type text}, {"semana", type date}, {"punto_reorden_kg", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

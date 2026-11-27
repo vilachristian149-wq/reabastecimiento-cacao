@@ -1,0 +1,46 @@
+table fact_pronostico
+	lineageTag: b2674edc-9e34-446c-bc75-0fc97d25e398
+
+	column semana
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 0080b9c5-fe6b-4238-9d97-3c2bc240d95f
+		summarizeBy: none
+		sourceColumn: semana
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sku
+		dataType: string
+		isHidden
+		lineageTag: 6c358cc4-27bd-4080-aced-17f4c8f2a649
+		summarizeBy: none
+		sourceColumn: sku
+
+	column pronostico_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 120fd85f-0c91-45a5-8b2d-59919ae0f56a
+		summarizeBy: none
+		sourceColumn: pronostico_kg
+
+	column demanda_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 5fc367f6-0330-4b7b-a7e0-6fe874ea8587
+		summarizeBy: none
+		sourceColumn: demanda_kg
+
+	partition fact_pronostico = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\fact_pronostico.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"semana", type date}, {"sku", type text}, {"pronostico_kg", type number}, {"demanda_kg", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

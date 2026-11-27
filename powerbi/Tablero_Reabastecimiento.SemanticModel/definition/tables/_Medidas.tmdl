@@ -1,0 +1,251 @@
+table _Medidas
+	lineageTag: b178eb1b-4de8-421d-9106-f0ed1772e3b0
+
+	measure 'Demanda kg' = SUM ( fact_simulacion[demanda_kg] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: bea37383-7f63-40a9-ab9a-d6865bfed215
+
+	measure 'Atendido kg' = SUM ( fact_simulacion[atendido_kg] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: b5d45913-c38e-4331-9c0b-52cd9c261d52
+
+	measure 'Fill rate' = DIVIDE ( [Atendido kg], [Demanda kg] )
+		formatString: 0.0%
+		displayFolder: Base
+		lineageTag: 3c98b65c-3bf4-4f8f-af7e-febf0c8f83ee
+
+	measure 'Inventario USD' = SUMX ( fact_simulacion, fact_simulacion[inventario_final_kg] * RELATED ( dim_producto[costo_usd_kg] ) )
+		formatString: \$#,0
+		displayFolder: Base
+		lineageTag: c0a75dff-97a5-456a-92a0-d6c7f9d80adb
+
+	measure 'Inventario promedio USD' = AVERAGEX ( VALUES ( fact_simulacion[semana] ), [Inventario USD] )
+		formatString: \$#,0
+		displayFolder: Base
+		lineageTag: 39e13374-949a-4008-be26-48e4378932aa
+
+	measure 'Costo de lo vendido USD' = SUMX ( fact_simulacion, fact_simulacion[atendido_kg] * RELATED ( dim_producto[costo_usd_kg] ) )
+		formatString: \$#,0
+		displayFolder: Base
+		lineageTag: ac8d036a-4014-4697-b0b0-b8e9ec6d6123
+
+	measure 'Rotación anual' = DIVIDE ( [Costo de lo vendido USD], [Inventario promedio USD] )
+		formatString: 0.0
+		displayFolder: Base
+		lineageTag: 1f257fb1-f181-42f1-acc3-280618a1d71b
+
+	measure 'Días de inventario' = DIVIDE ( 365, [Rotación anual] )
+		formatString: 0
+		displayFolder: Base
+		lineageTag: d8356066-0c15-44b6-b712-1bd9acf867bd
+
+	measure 'Costo mantener USD' = SUM ( fact_simulacion[costo_mantener_usd] )
+		formatString: \$#,0
+		displayFolder: Costos
+		lineageTag: b503b4eb-8d02-47ac-8060-cbe393604419
+
+	measure 'Costo pedir USD' = SUM ( fact_simulacion[costo_pedir_usd] )
+		formatString: \$#,0
+		displayFolder: Costos
+		lineageTag: 1c0636dc-61de-4a65-a52b-045cd7edff9d
+
+	measure 'Costo quiebre USD' = SUM ( fact_simulacion[costo_quiebre_usd] )
+		formatString: \$#,0
+		displayFolder: Costos
+		lineageTag: 23009bfa-adf5-423c-be9c-781b842d7ba0
+
+	measure 'Costo total USD' = [Costo mantener USD] + [Costo pedir USD] + [Costo quiebre USD]
+		formatString: \$#,0
+		displayFolder: Costos
+		lineageTag: 5b657e74-3c9e-420d-b7b2-d7a5bf40ff2a
+
+	measure Pedidos = SUM ( fact_simulacion[pedido_realizado] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: c7b3215c-fca4-45b7-b724-bdb8e79604fb
+
+	measure 'Inventario kg' = SUM ( fact_simulacion[inventario_final_kg] )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 8406b274-0153-4912-a4ad-8ffbd37b4e6a
+
+	measure 'Fill rate actual' = CALCULATE ( [Fill rate], fact_simulacion[politica] = "Actual" )
+		formatString: 0.0%
+		displayFolder: Comparación
+		lineageTag: dc992252-25f1-4527-9a92-7079c1b0d9f2
+
+	measure 'Fill rate propuesta' = CALCULATE ( [Fill rate], fact_simulacion[politica] = "Propuesta" )
+		formatString: 0.0%
+		displayFolder: Comparación
+		lineageTag: fda881e6-876e-406b-9d4c-4be4fd195b90
+
+	measure 'Inventario promedio USD actual' = CALCULATE ( [Inventario promedio USD], fact_simulacion[politica] = "Actual" )
+		formatString: \$#,0
+		displayFolder: Comparación
+		lineageTag: 9fd6f13c-651b-4b42-8386-a2ef152139a2
+
+	measure 'Inventario promedio USD propuesta' = CALCULATE ( [Inventario promedio USD], fact_simulacion[politica] = "Propuesta" )
+		formatString: \$#,0
+		displayFolder: Comparación
+		lineageTag: c11ff774-4172-421a-a246-ab355a98cbbb
+
+	measure 'Días de inventario actual' = CALCULATE ( [Días de inventario], fact_simulacion[politica] = "Actual" )
+		formatString: 0
+		displayFolder: Comparación
+		lineageTag: c5fc2157-1abb-4f78-8305-504beea282f0
+
+	measure 'Días de inventario propuesta' = CALCULATE ( [Días de inventario], fact_simulacion[politica] = "Propuesta" )
+		formatString: 0
+		displayFolder: Comparación
+		lineageTag: e3d8fb41-fefd-4b49-969a-f006f4e4cd33
+
+	measure 'Rotación anual actual' = CALCULATE ( [Rotación anual], fact_simulacion[politica] = "Actual" )
+		formatString: 0.0
+		displayFolder: Comparación
+		lineageTag: 63f81d06-52b9-48c7-898e-77cc8723088b
+
+	measure 'Rotación anual propuesta' = CALCULATE ( [Rotación anual], fact_simulacion[politica] = "Propuesta" )
+		formatString: 0.0
+		displayFolder: Comparación
+		lineageTag: f8b460ab-8ef6-4163-9005-5dbc1a02539f
+
+	measure 'Costo total USD actual' = CALCULATE ( [Costo total USD], fact_simulacion[politica] = "Actual" )
+		formatString: \$#,0
+		displayFolder: Comparación
+		lineageTag: 6bc9088d-d58c-4637-856f-3cdd865c8233
+
+	measure 'Costo total USD propuesta' = CALCULATE ( [Costo total USD], fact_simulacion[politica] = "Propuesta" )
+		formatString: \$#,0
+		displayFolder: Comparación
+		lineageTag: a2619873-cbb0-4596-a08a-c5bd5d0b0cf5
+
+	measure 'Inventario kg actual' = CALCULATE ( [Inventario kg], fact_simulacion[politica] = "Actual" )
+		formatString: #,0
+		displayFolder: Comparación
+		lineageTag: 3b48222a-a182-49f7-9bdd-f565118fd065
+
+	measure 'Inventario kg propuesta' = CALCULATE ( [Inventario kg], fact_simulacion[politica] = "Propuesta" )
+		formatString: #,0
+		displayFolder: Comparación
+		lineageTag: 73c52707-efa7-4087-8bf8-0df8853b909e
+
+	measure 'Pedidos actual' = CALCULATE ( [Pedidos], fact_simulacion[politica] = "Actual" )
+		formatString: #,0
+		displayFolder: Comparación
+		lineageTag: 381ea33c-5a72-4712-a35f-7e0103b4d3cb
+
+	measure 'Pedidos propuesta' = CALCULATE ( [Pedidos], fact_simulacion[politica] = "Propuesta" )
+		formatString: #,0
+		displayFolder: Comparación
+		lineageTag: 8ff9a10e-bb0d-4219-a40c-adedc69878e8
+
+	measure 'Punto de reorden kg' = CALCULATE ( SUM ( fact_simulacion[punto_reorden_kg] ), fact_simulacion[politica] = "Propuesta" )
+		formatString: #,0
+		displayFolder: Comparación
+		lineageTag: 3c9a4aad-70e8-457e-9ccd-f811d6dba4e5
+
+	measure 'Ahorro USD' = [Costo total USD actual] - [Costo total USD propuesta]
+		formatString: \$#,0
+		displayFolder: Comparación
+		lineageTag: e2fb06ec-c82a-49b6-9acb-ff821e3ff772
+
+	measure 'Ahorro %' = DIVIDE ( [Ahorro USD], [Costo total USD actual] )
+		formatString: 0%
+		displayFolder: Comparación
+		lineageTag: a1bed233-1c42-49fc-9581-a0ceef0f22d0
+
+	measure 'Capital liberado USD' = [Inventario promedio USD actual] - [Inventario promedio USD propuesta]
+		formatString: \$#,0
+		displayFolder: Comparación
+		lineageTag: 1ef21a08-b579-4c0b-a0c8-fcb5f8ac8c9d
+
+	measure 'Variación inventario %' = DIVIDE ( [Inventario promedio USD propuesta], [Inventario promedio USD actual] ) - 1
+		formatString: +0%;-0%
+		displayFolder: Comparación
+		lineageTag: 21bbc995-6c8c-44be-a25d-6b3fcbd54014
+
+	measure 'Texto ahorro' = "Costo " & FORMAT ( [Costo total USD actual] / 1000, "$#,0" ) & "K → " & FORMAT ( [Costo total USD propuesta] / 1000, "$#,0" ) & "K  (−" & FORMAT ( [Ahorro %], "0%" ) & ")"
+		displayFolder: Textos
+		lineageTag: 41a49827-dd15-4456-8150-247ef2980a45
+
+	measure 'Texto capital' = "Inventario " & FORMAT ( [Inventario promedio USD actual] / 1000, "$#,0" ) & "K → " & FORMAT ( [Inventario promedio USD propuesta] / 1000, "$#,0" ) & "K  (" & FORMAT ( [Variación inventario %], "+0%;-0%" ) & ")"
+		displayFolder: Textos
+		lineageTag: efcdae13-5613-4922-8162-1d837fd2f074
+
+	measure 'Texto días' = "Antes " & FORMAT ( [Días de inventario actual], "0" ) & " días de inventario"
+		displayFolder: Textos
+		lineageTag: ba7ca01a-1a94-46e9-947a-20a844db9dd6
+
+	measure 'Texto rotación' = "Antes " & FORMAT ( [Rotación anual actual], "0.0" ) & " veces al año"
+		displayFolder: Textos
+		lineageTag: 1538a630-01e8-483a-b434-2b52448d6acc
+
+	measure 'Texto fill rate' = "Antes " & FORMAT ( [Fill rate actual], "0.0%" ) & "  ·  mismo servicio"
+		displayFolder: Textos
+		lineageTag: 65497e34-8360-4ed2-95c2-beeed31d76bb
+
+	measure 'Producto seleccionado' = IF ( HASONEVALUE ( dim_producto[producto] ), VALUES ( dim_producto[producto] ), "Toda la cartera · elige un producto" )
+		displayFolder: Textos
+		lineageTag: 04cec5f2-a2ae-4afd-bdff-72c0d840823d
+
+	measure 'Demanda real kg' = SUM ( fact_pronostico[demanda_kg] )
+		formatString: #,0
+		displayFolder: Pronóstico
+		lineageTag: 2d607e12-1b40-46ac-8134-4940fa763d69
+
+	measure 'Pronóstico kg' = SUM ( fact_pronostico[pronostico_kg] )
+		formatString: #,0
+		displayFolder: Pronóstico
+		lineageTag: 9e0b655a-52b4-42de-b057-5e8f7ab10534
+
+	measure 'WAPE 2025' = DIVIDE ( SUMX ( fact_pronostico, ABS ( fact_pronostico[demanda_kg] - fact_pronostico[pronostico_kg] ) ), [Demanda real kg] )
+		formatString: 0.0%
+		displayFolder: Pronóstico
+		lineageTag: db5736eb-1a36-4b83-9238-db81fcc9db65
+
+	measure 'Sesgo 2025' = DIVIDE ( [Demanda real kg] - [Pronóstico kg], [Demanda real kg] )
+		formatString: +0.0%;-0.0%
+		displayFolder: Pronóstico
+		lineageTag: c54200fc-0905-49b8-a1b8-fae9a9db4548
+
+	measure 'Demanda histórica kg' = SUM ( fact_demanda[demanda_kg] )
+		formatString: #,0
+		displayFolder: Pronóstico
+		lineageTag: 09e1056d-00a1-4ae1-a703-fc5823763d25
+
+	measure 'Ventas USD' = SUM ( fact_demanda[ventas_usd] )
+		formatString: \$#,0
+		displayFolder: Pronóstico
+		lineageTag: 1e0ae972-eeab-4bfc-a1b5-ec5db2f40231
+
+	measure 'Costo total escenario USD' = SUM ( sensibilidad[costo_total_usd] )
+		formatString: \$#,0
+		displayFolder: Sensibilidad
+		lineageTag: 905bc6d9-4b0c-4ac8-a36b-aaeb43c28931
+
+	measure 'Fill rate escenario' = AVERAGE ( sensibilidad[fill_rate] )
+		formatString: 0.0%
+		displayFolder: Sensibilidad
+		lineageTag: 12c5004b-e6a5-4878-9355-2e9c6a6abe7d
+
+	measure 'Días de inventario escenario' = AVERAGE ( sensibilidad[dias_inventario] )
+		formatString: 0
+		displayFolder: Sensibilidad
+		lineageTag: f114cf41-63cd-4ec2-bc8c-09dec6ee4409
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: c02a0a1e-0b0c-4249-93b1-d56420355b51
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Columna]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "Columna", BLANK () )
+
+	annotation PBI_Id = _Medidas
+

@@ -1,0 +1,56 @@
+table dim_semana
+	lineageTag: 3b31509f-5e00-4186-ae57-c262ff66542c
+	dataCategory: Time
+
+	column semana
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: 41ab7ff8-1da6-4fdc-a7a4-d40892ed755d
+		summarizeBy: none
+		sourceColumn: semana
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		lineageTag: 757c3341-1efe-4bd3-87ed-1a7837fa3660
+		summarizeBy: none
+		sourceColumn: anio
+
+	column mes
+		dataType: int64
+		lineageTag: 1a1b577e-bb92-4ab4-90f5-26d07f3964a8
+		summarizeBy: none
+		sourceColumn: mes
+
+	column trimestre
+		dataType: string
+		lineageTag: e104ab21-f87d-42d1-92a9-d7949f8d208c
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column semana_iso
+		dataType: int64
+		lineageTag: 6ec802b4-19fe-46f0-ba04-d7e88aed9ddb
+		summarizeBy: none
+		sourceColumn: semana_iso
+
+	column temporada
+		dataType: string
+		lineageTag: 75f74aff-975c-4536-96b3-8fdcef104cbf
+		summarizeBy: none
+		sourceColumn: temporada
+
+	partition dim_semana = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\dim_semana.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"semana", type date}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"trimestre", type text}, {"semana_iso", Int64.Type}, {"temporada", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

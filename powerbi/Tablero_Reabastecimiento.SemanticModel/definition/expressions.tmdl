@@ -1,0 +1,7 @@
+expression RutaDatos = "C:\Users\HP\Documents\GitHub\reabastecimiento-cacao\powerbi\datos" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9bc52835-e3f6-4de9-bf3b-1bf90051b950
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

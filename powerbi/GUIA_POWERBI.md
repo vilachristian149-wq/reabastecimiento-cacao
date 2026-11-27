@@ -1,85 +1,72 @@
-# Guía para armar el tablero en Power BI
+# Tablero de Power BI
 
-El tablero se arma a mano en Power BI Desktop a partir de los CSV de `powerbi/datos/`.
-Así el archivo `.pbix` queda hecho por quien lo presenta.
+El tablero está en dos formatos con el mismo contenido:
 
-## 1. Modelo de datos
+- `Tablero_Reabastecimiento.pbix`: el archivo para abrir directo en Power BI Desktop.
+- `Tablero_Reabastecimiento.pbip` con sus carpetas `.SemanticModel` (modelo en TMDL) y `.Report` (reporte en
+  PBIR): la versión en texto, que permite revisar en Git cada medida y cada visual.
 
-Importa los cinco CSV y crea estas relaciones (de uno a varios, filtro en una dirección):
+## Cómo abrirlo
 
-| Desde | Hacia | Columna |
+1. Abre `Tablero_Reabastecimiento.pbix` en Power BI Desktop.
+2. Si ves datos vacíos o un error de origen, ve a **Transformar datos → Editar parámetros** y cambia
+   `RutaDatos` por la ruta de la carpeta `powerbi/datos` en tu equipo.
+3. Pulsa **Actualizar**.
+
+Los CSV de `powerbi/datos/` se regeneran con `python src/build_powerbi.py`.
+
+## Páginas
+
+| Página | Qué responde |
+|---|---|
+| Resumen ejecutivo | Ahorro, capital liberado, días de inventario, rotación y fill rate; inventario semanal y costo por componente de cada política |
+| Detalle por producto | Indicadores y ahorro por SKU; inventario semanal frente al punto de reorden del producto elegido |
+| Pronóstico | WAPE y sesgo de 2025, método y parámetros por producto, demanda real frente al pronóstico |
+| Sensibilidad | Costo y fill rate de ambas políticas con distintas coberturas para la regla actual |
+
+## Modelo
+
+Modelo en estrella con dos dimensiones y tres tablas de hechos:
+
+| Dimensión | Hechos relacionados | Columna |
 |---|---|---|
 | `dim_producto` | `fact_demanda`, `fact_pronostico`, `fact_simulacion` | `sku` |
 | `dim_semana` | `fact_demanda`, `fact_pronostico`, `fact_simulacion` | `semana` |
 
-Marca `dim_semana` como tabla de fechas, con `semana` como columna de fecha.
+`sensibilidad` es una tabla aparte con los resultados por escenario.
 
-## 2. Medidas DAX
-
-Crea una tabla vacía `_Medidas` y agrega:
+Las 48 medidas DAX están en la tabla `_Medidas`, ordenadas en carpetas (Base, Costos, Comparación,
+Pronóstico, Sensibilidad y Textos). Las principales:
 
 ```DAX
-Demanda kg = SUM ( fact_simulacion[demanda_kg] )
-
-Atendido kg = SUM ( fact_simulacion[atendido_kg] )
-
 Fill rate = DIVIDE ( [Atendido kg], [Demanda kg] )
 
-Semanas con quiebre =
-COUNTROWS ( FILTER ( fact_simulacion, fact_simulacion[perdido_kg] > 0 ) )
-
 Inventario USD =
-SUMX (
-    fact_simulacion,
-    fact_simulacion[inventario_final_kg] * RELATED ( dim_producto[costo_usd_kg] )
-)
+SUMX ( fact_simulacion, fact_simulacion[inventario_final_kg] * RELATED ( dim_producto[costo_usd_kg] ) )
 
--- Promedio de las semanas del inventario valorizado de la selección
-Inventario promedio USD =
-AVERAGEX ( VALUES ( dim_semana[semana] ), [Inventario USD] )
-
-Costo de lo vendido USD =
-SUMX (
-    fact_simulacion,
-    fact_simulacion[atendido_kg] * RELATED ( dim_producto[costo_usd_kg] )
-)
+Inventario promedio USD = AVERAGEX ( VALUES ( fact_simulacion[semana] ), [Inventario USD] )
 
 Rotación anual = DIVIDE ( [Costo de lo vendido USD], [Inventario promedio USD] )
 
 Días de inventario = DIVIDE ( 365, [Rotación anual] )
 
-Costo total USD =
-SUM ( fact_simulacion[costo_mantener_usd] )
-    + SUM ( fact_simulacion[costo_pedir_usd] )
-    + SUM ( fact_simulacion[costo_quiebre_usd] )
+Costo total USD = [Costo mantener USD] + [Costo pedir USD] + [Costo quiebre USD]
 
-Ahorro vs. actual % =
-VAR actual =
-    CALCULATE ( [Costo total USD], fact_simulacion[politica] = "Actual" )
-VAR propuesta =
-    CALCULATE ( [Costo total USD], fact_simulacion[politica] = "Propuesta" )
-RETURN
-    DIVIDE ( propuesta, actual ) - 1
+Ahorro USD = [Costo total USD actual] - [Costo total USD propuesta]
 
-WAPE pronóstico =
+Capital liberado USD = [Inventario promedio USD actual] - [Inventario promedio USD propuesta]
+
+WAPE 2025 =
 DIVIDE (
     SUMX ( fact_pronostico, ABS ( fact_pronostico[demanda_kg] - fact_pronostico[pronostico_kg] ) ),
-    SUM ( fact_pronostico[demanda_kg] )
+    [Demanda real kg]
 )
 ```
 
-## 3. Páginas sugeridas
+Las versiones "actual" y "propuesta" de cada indicador filtran `fact_simulacion[politica]` con `CALCULATE`.
 
-1. **Resumen.** Tarjetas de fill rate, inventario promedio, días de inventario y costo total, con
-   `politica` en un segmentador. Un gráfico de barras del costo por componente y política.
-2. **Inventario.** Líneas de `Inventario USD` por semana, con `politica` en la leyenda y un
-   segmentador de `sku`. Agrega `temporada` como sombreado o como segmentador.
-3. **Pronóstico.** Líneas de demanda real y pronóstico de 2025 por producto, con el WAPE y el método
-   elegido de `dim_producto`.
-4. **Política por producto.** Tabla con clase ABC, stock de seguridad, lote económico, fill rate y
-   días de inventario por política.
+## Validación
 
-## 4. Validación
-
-Con el filtro de política en "Propuesta", el tablero debe mostrar los mismos indicadores que
-`data/processed/resumen_politicas.csv`. Si no coinciden, revisa las relaciones del modelo.
+Los indicadores del tablero coinciden con `data/processed/resumen_politicas.csv` y con los notebooks:
+ahorro de USD 76K (−37 %), inventario promedio de USD 892K a USD 428K y fill rate de 99.9 % en ambas
+políticas.

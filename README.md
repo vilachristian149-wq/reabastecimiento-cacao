@@ -74,6 +74,24 @@ candidato para mejorar el pronóstico.
 | LICOR | Licor de cacao | B | Media móvil 8 semanas | 22.0 % | 2.6 t | 7.1 t |
 | COB70 | Cobertura de chocolate 70 % | C | Holt-Winters | 35.9 % | 1.2 t | 5.0 t |
 
+## Tablero de Power BI
+
+Cuatro páginas sobre un modelo en estrella con 48 medidas DAX: resumen ejecutivo, detalle por producto,
+pronóstico y sensibilidad. Se abre con [`powerbi/Tablero_Reabastecimiento.pbix`](powerbi/Tablero_Reabastecimiento.pbix)
+y la [guía](powerbi/GUIA_POWERBI.md) explica el modelo y cómo apuntarlo a los datos.
+
+![Resumen ejecutivo](outputs/powerbi/01_resumen.jpg)
+
+<table>
+<tr>
+<td><img src="outputs/powerbi/02_producto.jpg" alt="Detalle por producto"></td>
+<td><img src="outputs/powerbi/03_pronostico.jpg" alt="Pronóstico"></td>
+</tr>
+<tr>
+<td colspan="2"><img src="outputs/powerbi/04_sensibilidad.jpg" alt="Sensibilidad" width="50%"></td>
+</tr>
+</table>
+
 ## Notebooks
 
 | Notebook | Contenido |
@@ -100,7 +118,7 @@ candidato para mejorar el pronóstico.
 | **SQL (SQLite)** | Clasificación ABC con funciones de ventana e indicadores de cada política (`sql/`) |
 | **Python** | Datos sintéticos, pronóstico con `statsmodels`, política y simulación (`src/`) |
 | **Excel** | Modelo con fórmulas vivas: cambiar un supuesto recalcula la política (`excel/`) |
-| **Power BI** | Modelo en estrella y medidas DAX listas para el tablero (`powerbi/`) |
+| **Power BI** | Tablero de cuatro páginas con modelo en estrella y 48 medidas DAX (`powerbi/`) |
 | **Jupyter** | Tres notebooks que recorren el análisis paso a paso (`notebooks/`) |
 | **pytest** | Pruebas de balance de inventario y consistencia de la simulación (`tests/`) |
 
@@ -117,8 +135,8 @@ económico del Excel coinciden con los de Python.
 ├── sql/               consultas de clasificación ABC e indicadores
 ├── src/               pipeline en Python
 ├── excel/             modelo con fórmulas
-├── powerbi/           datos en estrella y guía con medidas DAX
-├── outputs/charts/    gráficos
+├── powerbi/           tablero (.pbix y .pbip), datos en estrella y guía
+├── outputs/           gráficos y capturas del tablero
 └── tests/             pruebas
 ```
 

@@ -1,0 +1,62 @@
+table sensibilidad
+	lineageTag: b548a5ab-676d-4bb5-9b44-dcfbb68d4258
+
+	column cobertura_actual_semanas
+		dataType: int64
+		lineageTag: 90b6de88-2692-4f19-b5e5-2a6cab8668fc
+		summarizeBy: none
+		sourceColumn: cobertura_actual_semanas
+
+	column cobertura
+		dataType: string
+		lineageTag: 14cd3998-aab3-437a-aad1-9724bb3069fb
+		summarizeBy: none
+		sourceColumn: cobertura
+		sortByColumn: cobertura_actual_semanas
+
+	column politica
+		dataType: string
+		lineageTag: 6cd339b3-873f-4024-9aea-6c791f4830e9
+		summarizeBy: none
+		sourceColumn: politica
+
+	column fill_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a67efb53-bdb0-4a34-be50-308d553c48dc
+		summarizeBy: none
+		sourceColumn: fill_rate
+
+	column inventario_promedio_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: ce76669a-593a-461c-8ce2-97ce8bf85908
+		summarizeBy: none
+		sourceColumn: inventario_promedio_usd
+
+	column dias_inventario
+		dataType: double
+		formatString: #,0
+		lineageTag: 51ab02a2-e8ac-435b-ac15-9d6e8bc00117
+		summarizeBy: none
+		sourceColumn: dias_inventario
+
+	column costo_total_usd
+		dataType: double
+		formatString: #,0
+		lineageTag: afcd964f-29e3-4146-82de-3fea459c8bdf
+		summarizeBy: none
+		sourceColumn: costo_total_usd
+
+	partition sensibilidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\sensibilidad.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"cobertura_actual_semanas", Int64.Type}, {"cobertura", type text}, {"politica", type text}, {"fill_rate", type number}, {"inventario_promedio_usd", type number}, {"dias_inventario", type number}, {"costo_total_usd", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,80 @@
+table dim_producto
+	lineageTag: 6534c52a-aaec-44a1-a96a-15021ef08206
+
+	column sku
+		dataType: string
+		lineageTag: 7c52d08b-9ae0-45c9-9384-77147adccd1e
+		summarizeBy: none
+		sourceColumn: sku
+
+	column producto
+		dataType: string
+		lineageTag: c87b0de8-738f-411b-9b2a-057a502448ee
+		summarizeBy: none
+		sourceColumn: producto
+
+	column precio_usd_kg
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 8cc9ee3b-52dc-4118-9a9f-0800c173c86c
+		summarizeBy: none
+		sourceColumn: precio_usd_kg
+
+	column costo_usd_kg
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 9e919360-e9a8-4130-8f25-7cf2549c3987
+		summarizeBy: none
+		sourceColumn: costo_usd_kg
+
+	column lead_time_sem
+		dataType: int64
+		lineageTag: 78932879-7281-4549-92a8-005e48342e9f
+		summarizeBy: none
+		sourceColumn: lead_time_sem
+
+	column clase
+		dataType: string
+		lineageTag: 4a52ffe6-9b86-4015-ad57-5e614fa3645a
+		summarizeBy: none
+		sourceColumn: clase
+
+	column metodo
+		dataType: string
+		lineageTag: 12a434f7-1cd4-400f-8737-36611f3662e7
+		summarizeBy: none
+		sourceColumn: metodo
+
+	column wape
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 6360894e-bba7-40b9-a2cb-5d638ce503f7
+		summarizeBy: none
+		sourceColumn: wape
+
+	column stock_seguridad_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 3d4ac0b4-d0f3-46a9-9073-ff88a38e9be3
+		summarizeBy: none
+		sourceColumn: stock_seguridad_kg
+
+	column lote_economico_kg
+		dataType: double
+		formatString: #,0
+		lineageTag: 471deacd-dc07-40ba-a5e1-94ea011f760a
+		summarizeBy: none
+		sourceColumn: lote_economico_kg
+
+	partition dim_producto = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "\dim_producto.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"sku", type text}, {"producto", type text}, {"precio_usd_kg", type number}, {"costo_usd_kg", type number}, {"lead_time_sem", Int64.Type}, {"clase", type text}, {"metodo", type text}, {"wape", type number}, {"stock_seguridad_kg", type number}, {"lote_economico_kg", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+
