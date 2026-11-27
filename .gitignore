@@ -4,3 +4,5 @@ __pycache__/
 .venv/
 data/cacao.db
 ~$*.xlsx
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

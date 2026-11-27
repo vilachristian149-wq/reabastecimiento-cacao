@@ -28,6 +28,10 @@ def main():
     fact_sim = sim.drop(columns=["punto_reorden_kg"]).merge(
         sim[sim["politica"] == "Propuesta"][["semana", "sku", "punto_reorden_kg"]], on=["semana", "sku"], how="left")
 
+    sens = pd.read_csv(DATA_OUT / "sensibilidad_cobertura.csv")
+    sens.insert(1, "cobertura", sens["cobertura_actual_semanas"].astype(str) + " semanas")
+
+    sens.to_csv(out / "sensibilidad.csv", index=False)
     dim_product.to_csv(out / "dim_producto.csv", index=False)
     weeks.to_csv(out / "dim_semana.csv", index=False)
     demand.to_csv(out / "fact_demanda.csv", index=False)

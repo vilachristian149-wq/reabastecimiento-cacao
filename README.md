@@ -74,6 +74,14 @@ candidato para mejorar el pronóstico.
 | LICOR | Licor de cacao | B | Media móvil 8 semanas | 22.0 % | 2.6 t | 7.1 t |
 | COB70 | Cobertura de chocolate 70 % | C | Holt-Winters | 35.9 % | 1.2 t | 5.0 t |
 
+## Notebooks
+
+| Notebook | Contenido |
+|---|---|
+| [01_exploracion_sql](notebooks/01_exploracion_sql.ipynb) | Exploración en SQL, estacionalidad, clasificación ABC y validación SQL frente a pandas |
+| [02_pronostico](notebooks/02_pronostico.ipynb) | Comparación de cuatro métodos, WAPE y sesgo, pronóstico de 2025 |
+| [03_politica_simulacion](notebooks/03_politica_simulacion.ipynb) | Stock de seguridad, punto de reorden, lote económico, simulación y sensibilidad |
+
 ## Cómo se calcula
 
 - **Stock de seguridad**, con demanda y lead time inciertos: `SS = z × √(LT × σ² + d² × σLT²)`. Se usa el
@@ -93,6 +101,7 @@ candidato para mejorar el pronóstico.
 | **Python** | Datos sintéticos, pronóstico con `statsmodels`, política y simulación (`src/`) |
 | **Excel** | Modelo con fórmulas vivas: cambiar un supuesto recalcula la política (`excel/`) |
 | **Power BI** | Modelo en estrella y medidas DAX listas para el tablero (`powerbi/`) |
+| **Jupyter** | Tres notebooks que recorren el análisis paso a paso (`notebooks/`) |
 | **pytest** | Pruebas de balance de inventario y consistencia de la simulación (`tests/`) |
 
 Los indicadores se calculan dos veces, en SQL y en pandas, y coinciden. El stock de seguridad y el lote
@@ -104,6 +113,7 @@ económico del Excel coinciden con los de Python.
 ├── data/
 │   ├── raw/           demanda semanal sintética y maestro de productos
 │   └── processed/     pronóstico, parámetros, simulación e indicadores
+├── notebooks/         01 SQL y ABC, 02 pronóstico, 03 política y simulación
 ├── sql/               consultas de clasificación ABC e indicadores
 ├── src/               pipeline en Python
 ├── excel/             modelo con fórmulas

@@ -1,0 +1,9 @@
+cobertura_actual_semanas,cobertura,politica,fill_rate,inventario_promedio_usd,dias_inventario,costo_total_usd
+6,6 semanas,Actual,0.9068,333211.0,14.5,349202.0
+6,6 semanas,Propuesta,0.9989,428335.0,16.8,131070.0
+8,8 semanas,Actual,0.984,589096.0,23.6,201408.0
+8,8 semanas,Propuesta,0.9989,428335.0,16.8,131070.0
+10,10 semanas,Actual,0.9991,892197.0,35.1,207480.0
+10,10 semanas,Propuesta,0.9989,428335.0,16.8,131070.0
+12,12 semanas,Actual,1.0,1208799.0,47.5,267760.0
+12,12 semanas,Propuesta,0.9989,428335.0,16.8,131070.0
