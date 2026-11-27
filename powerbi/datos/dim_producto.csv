@@ -1,0 +1,9 @@
+sku,producto,precio_usd_kg,costo_usd_kg,lead_time_sem,clase,metodo,wape,stock_seguridad_kg,lote_economico_kg
+GRN-CONV,Grano de cacao convencional,3.2,2.6,3,A,Holt-Winters,0.1890207023433121,25912.0,31300.0
+GRN-ORG,Grano de cacao orgánico,4.5,3.6,3,A,Ingenuo estacional,0.2279697300797215,18085.0,20500.0
+GRN-FINO,Grano de cacao fino de aroma,6.0,4.6,4,A,Holt-Winters,0.2732596519548328,8068.0,10300.0
+NIBS,Nibs de cacao,8.5,6.2,2,A,Media móvil 8 semanas,0.2635114694001032,2615.0,6800.0
+POLVO,Cacao en polvo,7.0,5.0,2,A,Holt-Winters,0.1872300908440865,3200.0,9000.0
+MANTECA,Manteca de cacao,11.0,8.4,3,B,Holt-Winters,0.2919343766009736,1876.0,4700.0
+LICOR,Licor de cacao,7.8,5.9,3,B,Media móvil 8 semanas,0.2196922441664323,2554.0,7100.0
+COB70,Cobertura de chocolate 70 %,9.5,6.8,2,C,Holt-Winters,0.3590786994177367,1244.0,5000.0

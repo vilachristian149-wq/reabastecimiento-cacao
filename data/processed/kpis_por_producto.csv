@@ -1,0 +1,17 @@
+politica,sku,producto,fill_rate,semanas_con_quiebre,inventario_promedio_usd,rotacion_anual,dias_inventario,pedidos,costo_mantener_usd,costo_pedir_usd,costo_quiebre_usd,costo_total_usd
+Actual,COB70,Cobertura de chocolate 70 %,1.0,0,45345.0,10.22,35.7,13,9069.0,3250.0,0.0,12319.0
+Propuesta,COB70,Cobertura de chocolate 70 %,1.0,0,25498.0,18.18,20.1,14,5100.0,3500.0,0.0,8600.0
+Actual,GRN-CONV,Grano de cacao convencional,1.0,0,274959.0,10.22,35.7,13,54992.0,3250.0,0.0,58242.0
+Propuesta,GRN-CONV,Grano de cacao convencional,1.0,0,103667.0,27.11,13.5,35,20733.0,8750.0,0.0,29483.0
+Actual,GRN-FINO,Grano de cacao fino de aroma,0.9889,1,64513.0,13.82,26.4,13,12903.0,3250.0,3040.0,19193.0
+Propuesta,GRN-FINO,Grano de cacao fino de aroma,1.0,0,59788.0,15.08,24.2,21,11958.0,5250.0,0.0,17208.0
+Actual,GRN-ORG,Grano de cacao orgánico,1.0,0,217865.0,10.62,34.4,13,43573.0,3250.0,0.0,46823.0
+Propuesta,GRN-ORG,Grano de cacao orgánico,0.9958,1,93473.0,24.64,14.8,33,18695.0,8250.0,2403.0,29347.0
+Actual,LICOR,Licor de cacao,1.0,0,60762.0,11.77,31.0,13,12152.0,3250.0,0.0,15402.0
+Propuesta,LICOR,Licor de cacao,1.0,0,34203.0,20.9,17.5,18,6841.0,4500.0,0.0,11341.0
+Actual,MANTECA,Manteca de cacao,1.0,0,56512.0,11.2,32.6,13,11302.0,3250.0,0.0,14552.0
+Propuesta,MANTECA,Manteca de cacao,1.0,0,32665.0,19.38,18.8,17,6533.0,4250.0,0.0,10783.0
+Actual,NIBS,Nibs de cacao,1.0,0,85529.0,7.98,45.8,13,17106.0,3250.0,0.0,20356.0
+Propuesta,NIBS,Nibs de cacao,1.0,0,39010.0,17.49,20.9,16,7802.0,4000.0,0.0,11802.0
+Actual,POLVO,Cacao en polvo,1.0,0,86713.0,8.95,40.8,13,17343.0,3250.0,0.0,20593.0
+Propuesta,POLVO,Cacao en polvo,1.0,0,40030.0,19.39,18.8,18,8006.0,4500.0,0.0,12506.0
